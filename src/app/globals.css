@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050811;
+  --foreground: #f8fafc;
+  --accent-gold: #f59e0b;
+  --accent-cyan: #22d3ee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 82% 16%, rgba(245, 158, 11, 0.16), transparent 34%),
+    radial-gradient(circle at 75% 24%, rgba(34, 211, 238, 0.12), transparent 36%),
+    radial-gradient(circle at 18% 78%, rgba(245, 158, 11, 0.08), transparent 40%),
+    linear-gradient(180deg, #060913 0%, #090e1a 55%, #050811 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.32);
+  color: #ffffff;
+}
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --fg: #000000;
+    --muted: #333333;
+    --border: #999999;
+    --border-strong: #666666;
+    --accent: #991b1b;
+    --accent-hover: #7f1d1d;
+    --accent-fg: #ffffff;
+    --accent-text: #991b1b;
+    --focus: #991b1b;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
